@@ -27,6 +27,11 @@
   html{scroll-behavior:smooth}
   body{font-family:var(--sans);background:var(--bg);color:var(--fg);line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
+  /* 줄바꿈 다듬기: 제목은 줄 길이를 고르게, 본문은 마지막 줄에 단어 하나만 남지 않게 */
+  h1,h2,h3,h4,.en,.stat .l,.badge,.tags span,.f label{text-wrap:balance}
+  p,li,.ci b,.agree span{text-wrap:pretty}
+  .nw{white-space:nowrap}
+  .sen{display:block}
   ::selection{background:var(--sun);color:#000}
   .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
   .mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3)}
@@ -58,6 +63,8 @@
   .hero > .wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:72px}
   .hero .marquee{position:relative}
   .hero .badge{align-self:flex-start}
+  .hero-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+  .hero-art.on{opacity:1}
   .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 75%)}
   .sun{position:absolute;width:720px;height:720px;right:-180px;top:-160px;border-radius:50%;
     background:radial-gradient(circle at 50% 50%,rgba(255,194,26,.55),rgba(255,138,0,.22) 35%,transparent 65%);filter:blur(30px);animation:pulse 8s ease-in-out infinite}
@@ -69,7 +76,7 @@
   .hero h1 .out{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
   .hero h1 .grad{background:linear-gradient(90deg,var(--sun),var(--sun-2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero-sub{margin-top:36px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
-  .hero-sub p{font-size:clamp(17px,1.7vw,20px);color:var(--fg-2);max-width:560px}
+  .hero-sub p{font-size:clamp(17px,1.7vw,20px);color:var(--fg-2);max-width:680px}
   .hero-sub p strong{color:var(--fg);font-weight:600}
   .cta{display:flex;gap:10px;flex-wrap:wrap}
 
@@ -94,8 +101,8 @@
   .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
     background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(255,194,26,.10),transparent 45%);opacity:0;transition:opacity .3s}
   .tile:hover::after{opacity:1}
-  .t0{grid-column:span 4}.t1,.t3,.t4,.t5{grid-column:span 1}
-  .t1,.t3,.t4,.t5{padding:30px 26px}
+  .t0{grid-column:span 4}.t1,.t3,.t4,.t5{grid-column:span 2}
+  .t1,.t3,.t4,.t5{padding:30px 32px}
   .t1 h3,.t3 h3,.t4 h3,.t5 h3{font-size:23px}
   .t1 .tile-top,.t3 .tile-top,.t4 .tile-top,.t5 .tile-top{margin-bottom:36px}
   .dev-head{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:end}
@@ -190,6 +197,7 @@
   .cursor-glow{position:fixed;left:0;top:0;width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;pointer-events:none;z-index:55;
     background:radial-gradient(circle,rgba(255,194,26,.11) 0%,rgba(255,160,20,.05) 30%,transparent 65%);mix-blend-mode:screen;opacity:0;transition:opacity .4s;will-change:transform}
   .cursor-glow.on{opacity:1}
+  .comet{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:56;mix-blend-mode:screen}
   @media (hover:none),(pointer:coarse){.cursor-glow{display:none}}
   /* slideshow-style scrolling (large screens) */
   .dots{display:none}
@@ -205,7 +213,6 @@
     .t0 .tile-top{margin-bottom:14px}
     .t0 h3{font-size:24px}
     .dev-grid{margin-top:22px;gap:10px}
-    @media (min-width:1200px){.dev-grid{grid-template-columns:repeat(4,1fr)}}
     .sub{padding:16px 20px}
     .sub h4{margin:6px 0 4px;font-size:17px}
     .sub p{font-size:14px;line-height:1.55}
@@ -222,6 +229,58 @@
     .dots a.on{background:var(--sun);border-color:var(--sun);box-shadow:0 0 12px rgba(255,194,26,.6);transform:scale(1.2)}
     .dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--fg-2);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
     .dots a:hover span,.dots a.on span{opacity:1}
+  }
+
+  /* ===== mobile (≤760px): simpler, tabbed ===== */
+  .biz-tabs{display:none}
+  @media (max-width:760px){
+    section{padding:64px 0}
+    .wrap{padding:0 20px}
+    .head{margin-bottom:24px;gap:8px}
+    .head h2{font-size:30px}
+    .head p{font-size:15px;margin-top:10px}
+    .hero{padding:112px 0 0}
+    .hero h1{font-size:clamp(46px,14vw,64px);margin-top:20px}
+    .hero-sub{margin-top:22px;gap:24px}
+    .hero-sub p{font-size:16px}
+    .hero > .wrap{padding-bottom:44px}
+    .marquee{padding:14px 0}.track span{font-size:18px;gap:40px}.track{gap:40px}
+    /* 사업분야 탭 */
+    .biz-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 16px;padding:0 20px;position:sticky;top:84px;z-index:5}
+    .biz-tabs::-webkit-scrollbar{display:none}
+    .biz-tabs button{flex:none;font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--line-2);background:rgba(14,14,17,.92);color:var(--fg-2);cursor:pointer}
+    .biz-tabs button.on{background:var(--sun);border-color:var(--sun);color:#0a0a0a}
+    .bento{display:block}
+    .bento > .tile{display:none;padding:24px 20px}
+    .bento > .tile.act{display:block;animation:tabIn .35s ease}
+    .bento > .tile.rv{opacity:1;transform:none}
+    @keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .tile .tile-top{margin-bottom:18px}
+    .tile .ico{width:40px;height:40px;border-radius:12px}
+    .tile h3,.t1 h3,.t3 h3,.t4 h3,.t5 h3{font-size:22px}
+    .tile p{font-size:15px;margin-top:10px}
+    .tags{margin-top:16px}
+    .t0 .tile-top{margin-bottom:14px}
+    .dev-head p{display:none}
+    /* Expertise */
+    .stat{padding:22px 18px}
+    .stat .n{font-size:38px}
+    .stat .l{font-size:13.5px;margin-top:8px}
+    /* Process */
+    .step h4{font-size:18px;margin-bottom:4px}
+    .step .mono{margin-bottom:6px}
+    .step p{font-size:14.5px}
+    /* Contact */
+    #contact{padding-bottom:0}
+    .cta-box{padding:36px 22px;border-radius:24px}
+    .cta-box h2{font-size:40px}
+    .cta-box > p{font-size:15.5px;margin-top:14px}
+    .contact-grid{margin-top:28px;gap:10px}
+    .ci{padding:18px 20px}
+    .ci b{font-size:15.5px}
+    footer{padding:32px 0 40px;margin-top:48px}
+    .foot{font-size:12.5px}
+    .big-word{margin-top:28px}
   }
 
   .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -293,6 +352,7 @@
 </header>
 
 <div class="cursor-glow" aria-hidden="true"></div>
+<canvas class="comet" aria-hidden="true"></canvas>
 <nav class="dots" aria-label="섹션 이동">
   <a href="#home" class="on"><span>HOME</span></a>
   <a href="#business"><span>BUSINESS</span></a>
@@ -306,11 +366,12 @@
   <div class="hero" id="home" data-slide>
     <div class="grid-bg"></div>
     <div class="sun"></div>
+    <canvas class="hero-art" aria-hidden="true"></canvas>
     <div class="wrap">
       <span class="badge"><b>AI-NATIVE</b> Creative &amp; Tech Studio</span>
       <h1>Ideas,<br><span class="out">made to</span> <span class="grad">shine.</span></h1>
       <div class="hero-sub">
-        <p>브라이트샤인은 <strong>마케팅·소프트웨어·지식재산·메디컬 비즈니스</strong>를 다룹니다. 좋은 아이디어가 시장에서 통하는 사업이 될 때까지, 기획부터 실행까지 함께합니다.</p>
+        <p><span class="sen">브라이트샤인은 <strong>마케팅⁠·⁠소프트웨어⁠·⁠지식재산·<wbr><span class="nw">메디컬 비즈니스</span></strong>를 연결합니다.</span><span class="sen">아이디어가 사업이 될 때까지, <span class="nw">기획부터 실행까지 함께합니다.</span></span></p>
         <div class="cta">
           <a href="#business" class="btn btn-ghost">사업분야</a>
           <a href="#contact" class="btn btn-sun">함께 시작하기 <span class="arrow">→</span></a>
@@ -333,55 +394,58 @@
         <span class="mono">( 01 ) — What we do</span>
         <div>
           <h2>다양한 사업,<br><em>하나의 성장 흐름.</em></h2>
-          <p>만들고, 알리고, 사업화하고, 공급하고, 가르칩니다. 각 사업이 맞물려 고객의 아이디어를 실제 매출로 연결합니다.</p>
+          <p><span class="sen">개발, 마케팅, 특허 사업화, 메디컬, 교육.</span><span class="sen">서로 연결된 사업으로 아이디어를 매출로 이어 줍니다.</span></p>
         </div>
       </div>
 
+      <div class="biz-tabs" role="tablist" aria-label="사업분야">
+        <button role="tab" data-tab="0" class="on">개발</button><button role="tab" data-tab="1">마케팅</button><button role="tab" data-tab="2">특허 사업화</button><button role="tab" data-tab="3">메디컬</button><button role="tab" data-tab="4">강의</button>
+      </div>
       <div class="bento">
         <article class="tile t0 rv">
           <div class="tile-top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><span class="mono">01 / Software</span></div>
           <div class="dev-head">
-            <div><h3>프로그램 개발</h3><div class="en">Software · Private AI · Game · EdTech</div></div>
-            <p style="margin-top:0">AI 네이티브 개발 방식을 활용하여 기획부터 배포·운영까지 빠르게 만듭니다.</p>
+            <div><h3>프로그램 개발</h3><div class="en">Software ⁠·⁠ Private AI ⁠·⁠ Game ⁠·⁠ EdTech</div></div>
+            <p style="margin-top:0">AI 네이티브 개발 방식을 활용하여 기획부터 배포⁠·⁠운영까지 빠르게 만듭니다.</p>
           </div>
           <div class="dev-grid">
-            <div class="sub"><span class="mono">A</span><h4>병·의원 인사관리</h4><p>팀별 근무표, 연차·대휴 관리, 근태 엑셀 출력을 한곳에서. 담당자는 편집하고 직원은 확인만 하는 역할별 권한을 지원합니다.</p><div class="links"><a href="https://hr.brightshine.kr" target="_blank" rel="noopener">hr.brightshine.kr ↗</a></div></div>
-            <div class="sub"><span class="mono">B</span><h4>게임·교육용 프로그램</h4><p>웹·모바일 캐주얼 게임과 놀이처럼 배우는 학습 앱, 교육기관용 콘텐츠·도구를 개발합니다.</p><div class="links"><a href="https://bb.brightshine.kr" target="_blank" rel="noopener">bb.brightshine.kr ↗</a></div></div>
-            <div class="sub"><span class="mono">C</span><h4>Private AI 서비스</h4><p>문서 속 개인정보를 자동으로 찾아 가린 뒤 AI에 전달합니다. 법률문서처럼 보안이 중요한 업무에도 AI를 안심하고 쓸 수 있습니다.</p><div class="links"><a href="https://garigo.ai" target="_blank" rel="noopener">garigo.ai ↗</a></div></div>
-            <div class="sub"><span class="mono">D</span><h4>업무용 웹앱·홈페이지</h4><p>업무용 웹앱, 홈페이지 다수 제작.</p><div class="links"><button type="button" class="link-btn" data-inquiry="프로그램 개발">개발 문의 →</button></div></div>
+            <div class="sub"><span class="mono">A</span><h4>병⁠·⁠의원 인사관리</h4><p><span class="sen">근무표⁠·⁠연차⁠·⁠근태를 한곳에서 관리합니다.</span><span class="sen">담당자는 편집, 직원은 조회만 합니다.</span></p><div class="links"><a href="https://hr.brightshine.kr" target="_blank" rel="noopener">hr.brightshine.kr ↗</a></div></div>
+            <div class="sub"><span class="mono">B</span><h4>게임⁠·⁠교육용 프로그램</h4><p>웹⁠·⁠모바일 게임과 학습 앱을 개발합니다.</p><div class="links"><a href="https://bb.brightshine.kr" target="_blank" rel="noopener">bb.brightshine.kr ↗</a></div></div>
+            <div class="sub"><span class="mono">C</span><h4>Private AI 서비스</h4><p><span class="sen">개인정보를 자동으로 가린 뒤 AI에 보냅니다.</span><span class="sen">법률 업무에도 안심하고 쓸 수 있습니다.</span></p><div class="links"><a href="https://garigo.ai" target="_blank" rel="noopener">garigo.ai ↗</a></div></div>
+            <div class="sub"><span class="mono">D</span><h4>업무용 웹앱⁠·⁠홈페이지</h4><p>업무용 웹앱, 홈페이지 다수 제작.</p><div class="links"><button type="button" class="link-btn" data-inquiry="프로그램 개발">개발 문의 →</button></div></div>
           </div>
         </article>
 
         <article class="tile t1 rv">
           <div class="tile-top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></div><span class="mono">02 / Marketing</span></div>
-          <h3>마케팅·브랜딩</h3>
+          <h3>마케팅⁠·⁠브랜딩</h3>
           <div class="en">Brand Identity &amp; Growth Marketing</div>
-          <p>브랜드 아이덴티티 설계부터 광고 크리에이티브, 온라인 마케팅 운영까지. 자체 개발한 AI 로고 제작 기법으로 빠르고 완성도 높은 브랜드를 만듭니다.</p>
-          <div class="tags"><span>AI 로고</span><span>BI·CI</span><span>광고 도안</span><span>퍼포먼스 마케팅</span></div>
+          <p><span class="sen">브랜드 설계부터 광고 디자인, 온라인 마케팅까지 맡습니다.</span><span class="sen">자체 개발한 AI 로고 제작 기법으로 브랜드를 빠르게 만듭니다.</span></p>
+          <div class="tags"><span>AI 로고</span><span>BI⁠·⁠CI</span><span>광고 도안</span><span>퍼포먼스 마케팅</span></div>
         </article>
 
         <article class="tile t4 rv">
           <div class="tile-top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div><span class="mono">03 / IP</span></div>
           <h3>특허 사업화</h3>
           <div class="en">IP Commercialization</div>
-          <p>대학·연구소·기업에 잠들어 있는 특허와 기술을 시장으로 꺼냅니다. 기술의 가치를 읽고, 제품·서비스·라이선스로 연결하는 사업화 전략을 설계합니다.</p>
-          <div class="tags"><span>사업화 전략</span><span>기술 이전·라이선싱 연계</span><span>특허 기반 제품 기획</span></div>
+          <p><span class="sen">대학⁠·⁠연구소⁠·⁠기업에 잠든 특허와 기술을 시장으로 꺼냅니다.</span><span class="sen">기술 가치를 분석해 <span class="nw">제품⁠·⁠서비스⁠·⁠라이선스로</span> 연결합니다.</span></p>
+          <div class="tags"><span>사업화 전략</span><span>기술 이전⁠·⁠라이선싱 연계</span><span>특허 기반 제품 기획</span></div>
         </article>
 
         <article class="tile t3 rv">
           <div class="tile-top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg></div><span class="mono">04 / Medical</span></div>
           <h3>메디컬 비즈니스</h3>
           <div class="en">Medical Business</div>
-          <p>병·의원을 위한 메디컬 비즈니스 파트너. 의료기기 공급과 장비 도입·교체는 물론, MSO(병원경영지원회사) 설립·운영 자문까지 함께합니다.</p>
-          <div class="tags"><span>의료기기 도소매</span><span>중고 장비 매입·판매</span><span>도입 상담</span><span>MSO 자문</span></div>
+          <p>의료기기 공급, 장비 도입⁠·⁠교체, <span class="nw">MSO(병원경영지원회사)</span> 설립⁠·⁠운영 자문으로 <span style="white-space:nowrap">병⁠·⁠의원</span> 운영을 돕습니다.</p>
+          <div class="tags"><span>의료기기 도소매</span><span>중고 장비 매입⁠·⁠판매</span><span>도입 상담</span><span>MSO 자문</span></div>
         </article>
 
         <article class="tile t5 rv">
           <div class="tile-top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/><path d="M7 9h6M7 12h4"/></svg></div><span class="mono">05 / Lecture</span></div>
-          <h3>강의·강연 강사파견</h3>
+          <h3>강의⁠·⁠강연 강사파견</h3>
           <div class="en">Lectures &amp; Talks</div>
-          <p>지식재산, AI 활용, 창업·사업화를 주제로 기업·기관·대학에 강사를 파견합니다. 대상과 목적에 맞춘 교육 과정도 설계합니다.</p>
-          <div class="tags"><span>지식재산 교육</span><span>AI 활용</span><span>기업·기관 출강</span></div>
+          <p><span class="sen">지식재산, AI 활용, 창업⁠·⁠사업화를 주제로 기업⁠·⁠기관⁠·⁠대학에 출강합니다.</span><span class="sen">대상에 맞춘 교육 과정도 설계합니다.</span></p>
+          <div class="tags"><span>지식재산 교육</span><span>AI 활용</span><span>기업⁠·⁠기관 출강</span></div>
           <div class="links" style="margin-top:18px"><button type="button" class="link-btn" data-inquiry="강의·강연 요청">강의 요청 →</button></div>
         </article>
       </div>
@@ -400,10 +464,10 @@
       </div>
 
       <div class="stats rv">
-        <div class="stat"><div class="n">IP<sup>◆</sup></div><div class="l">특허·지식재산 관점의 사업 설계</div></div>
+        <div class="stat"><div class="n">IP<sup>◆</sup></div><div class="l">특허⁠·⁠지식재산 관점의 사업 설계</div></div>
         <div class="stat"><div class="n">Fast<sup>→</sup></div><div class="l">빠른 시작, 지속적인 개선</div></div>
-        <div class="stat"><div class="n">AI<sup>✦</sup></div><div class="l">AI 네이티브 디자인·개발 프로세스</div></div>
-        <div class="stat"><div class="n">E2E</div><div class="l">기획부터 개발·운영까지 원스톱</div></div>
+        <div class="stat"><div class="n">AI<sup>✦</sup></div><div class="l">AI로 빠르게 디자인⁠·⁠개발</div></div>
+        <div class="stat"><div class="n">E2E</div><div class="l">기획부터 개발⁠·⁠운영까지 원스톱</div></div>
       </div>
 
     </div>
@@ -417,10 +481,10 @@
         <div><h2>빠르게 시작하고,<br><em>함께 성장합니다.</em></h2></div>
       </div>
       <div class="steps rv">
-        <div class="step"><span class="mono">Step 01</span><h4>Discover</h4><p>현재 상황과 목표를 듣고, 가장 먼저 해야 할 일을 정리합니다.</p></div>
-        <div class="step"><span class="mono">Step 02</span><h4>Design</h4><p>범위·일정·비용이 명확한 실행안을 제안합니다.</p></div>
-        <div class="step"><span class="mono">Step 03</span><h4>Build</h4><p>브랜드, 소프트웨어, 사업화 패키지 등 실제 결과물을 만듭니다.</p></div>
-        <div class="step"><span class="mono">Step 04</span><h4>Grow</h4><p>출시 이후에도 데이터를 보며 개선과 확장을 이어갑니다.</p></div>
+        <div class="step"><span class="mono">Step 01</span><h4>Discover</h4><p>상황과 목표를 듣고, 먼저 할 일을 정리합니다.</p></div>
+        <div class="step"><span class="mono">Step 02</span><h4>Design</h4><p>범위⁠·⁠일정⁠·⁠비용을 정한 실행안을 제안합니다.</p></div>
+        <div class="step"><span class="mono">Step 03</span><h4>Build</h4><p>브랜드, 소프트웨어 등 실제 결과물을 만듭니다.</p></div>
+        <div class="step"><span class="mono">Step 04</span><h4>Grow</h4><p>출시 후에도 데이터를 보며 계속 개선합니다.</p></div>
       </div>
     </div>
   </section>
@@ -431,10 +495,10 @@
       <div class="cta-box rv">
         <span class="mono">( 04 ) — Contact</span>
         <h2 style="margin-top:22px">Let’s make it<br><span class="grad">shine.</span></h2>
-        <p>마케팅, 개발, 특허 사업화, 메디컬, 강의 — 어떤 아이디어든 편하게 이야기해 주세요.</p>
+        <p>어떤 아이디어든 편하게 이야기해 주세요.</p>
         <div class="contact-grid">
           <a class="ci" href="mailto:support@brightshine.kr"><span class="mono">Email</span><b style="word-break:break-all">support@brightshine.kr&nbsp;↗</b></a>
-          <div class="ci"><span class="mono">Office</span><b>서울특별시 강남구 선릉로 704, 청담빌딩 10층 432호 (청담동)</b></div>
+          <div class="ci"><span class="mono">Office</span><b>서울특별시 강남구 선릉로 704, <span class="nw">청담빌딩 10층 432호 (청담동)</span></b></div>
         </div>
         <button type="button" class="btn btn-sun" data-inquiry="" style="margin-top:28px;border:0;cursor:pointer;font-family:inherit">온라인으로 문의하기 <span class="arrow">→</span></button>
       </div>
@@ -444,9 +508,9 @@
     <div class="foot">
       <div>
         <div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px"><circle cx="12" cy="12" r="5" fill="#ffc21a"/><g stroke="#ffc21a" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>brightshine</div>
-        ㈜브라이트샤인 · 대표이사 서호준<br>
-        서울특별시 강남구 선릉로 704, 청담빌딩 10층 432호 (청담동) · support@brightshine.kr
-        <!-- 추후 추가: <br>사업자등록번호 000-00-00000 · 통신판매업신고 제0000-서울강남-0000호 -->
+        ㈜브라이트샤인 ⁠·⁠ 대표이사 서호준<br>
+        서울특별시 강남구 선릉로 704, 청담빌딩 10층 432호 (청담동) ⁠·⁠ support@brightshine.kr
+        <!-- 추후 추가: <br>사업자등록번호 000-00-00000 ⁠·⁠ 통신판매업신고 제0000-서울강남-0000호 -->
       </div>
       <div>© 2026 Brightshine Co., Ltd.</div>
     </div>
@@ -462,11 +526,11 @@
     <button type="button" class="modal-x" aria-label="닫기" data-close>✕</button>
     <span class="mono">Inquiry</span>
     <h3 id="inqTitle">프로젝트 문의</h3>
-    <p class="desc">간단한 내용만 남겨 주시면 확인 후 이메일로 연락드립니다.</p>
+    <p class="desc">내용을 남겨 주시면 확인 후 이메일로 연락드립니다.</p>
     <form id="inqForm" novalidate>
       <div class="f-row">
         <div class="f"><label for="q-name">이름 / 담당자 <i>*</i></label><input id="q-name" name="이름" required autocomplete="name"></div>
-        <div class="f"><label for="q-org">회사·기관명</label><input id="q-org" name="회사·기관" autocomplete="organization"></div>
+        <div class="f"><label for="q-org">회사⁠·⁠기관명</label><input id="q-org" name="회사·기관" autocomplete="organization"></div>
       </div>
       <div class="f-row">
         <div class="f"><label for="q-email">이메일 <i>*</i></label><input id="q-email" name="email" type="email" required autocomplete="email"></div>
@@ -475,11 +539,11 @@
       <div class="f"><label for="q-type">문의 유형 <i>*</i></label>
         <select id="q-type" name="문의 유형" required>
           <option value="">선택해 주세요</option>
-          <option>프로그램 개발</option><option>마케팅·브랜딩</option><option>특허 사업화</option><option>메디컬 비즈니스</option><option>강의·강연 요청</option><option>기타</option>
+          <option>프로그램 개발</option><option>마케팅⁠·⁠브랜딩</option><option>특허 사업화</option><option>메디컬 비즈니스</option><option>강의⁠·⁠강연 요청</option><option>기타</option>
         </select></div>
       <div class="f"><label for="q-msg">문의 내용 <i>*</i></label><textarea id="q-msg" name="문의 내용" required placeholder="필요한 내용, 일정, 예산 등을 자유롭게 적어 주세요."></textarea></div>
       <div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
-      <label class="agree"><input type="checkbox" id="q-agree" required><span>문의 응대를 위해 이름·이메일·연락처를 수집하며, 문의 처리 후 1년간 보관 후 파기합니다. 이에 동의합니다. <i style="color:var(--sun);font-style:normal">*</i></span></label>
+      <label class="agree"><input type="checkbox" id="q-agree" required><span>문의 답변을 위해 이름⁠·⁠이메일⁠·⁠연락처를 수집하며, 1년간 보관 후 파기합니다. 이에 동의합니다. <i style="color:var(--sun);font-style:normal">*</i></span></label>
       <button type="submit" class="btn btn-sun f-submit">문의 보내기 <span class="arrow">→</span></button>
       <p class="f-msg" id="inqMsg" role="status"></p>
     </form>
@@ -531,6 +595,160 @@
       msg.className='f-msg err'; msg.textContent='전송에 실패했습니다. '+INQUIRY_TO+' 로 직접 메일 주세요.'+(err&&err.message?' ('+err.message+')':'');
     }finally{btn.disabled=false}
   });
+
+  /* ── hero visual art: 빛의 입자가 태양 주위를 흐르는 생성형 애니메이션 ── */
+  (()=>{
+    const cv=document.querySelector('.hero-art'); if(!cv) return;
+    const ctx=cv.getContext('2d'), hero=cv.parentElement;
+    const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let A=.45,W=0,H=0,DPR=1,cx=0,cy=0,R=0,parts=[],running=false,visible=true,t=0,last=0;
+    const mouse={x:-9999,y:-9999,tx:-9999,ty:-9999};
+    const pal=['255,194,26','255,160,20','255,214,102','255,138,0','255,236,179'];
+    function size(){
+      const r=hero.getBoundingClientRect(); W=r.width; H=r.height;
+      DPR=Math.min(devicePixelRatio||1,2); cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+      const mob=W<700;
+      cx=mob?W*.8:W*.74; cy=mob?Math.max(105,H*.16):H*.36; R=Math.min(W,H)*(mob?.12:.13);
+      A=mob?.4:.45;
+      const n=Math.round(Math.min(900,(W*H)/(mob?2600:1700)));
+      parts=Array.from({length:n},()=>spawn(true));
+      ctx.clearRect(0,0,W,H);
+    }
+    function spawn(init){
+      const a=Math.random()*Math.PI*2, d=R*(1.05+Math.pow(Math.random(),.6)*(init?5:1.2));
+      return {x:cx+Math.cos(a)*d,y:cy+Math.sin(a)*d*.62,life:0,max:220+Math.random()*420,
+        sp:.35+Math.random()*.9,c:pal[(Math.random()*pal.length)|0],w:Math.random()<.08?1.6:.8};
+    }
+    // 부드러운 흐름장: 태양을 도는 소용돌이 + 느린 노이즈
+    function field(x,y){
+      const dx=x-cx, dy=(y-cy)/.62, d=Math.hypot(dx,dy)+1e-3;
+      let ang=Math.atan2(dy,dx)+Math.PI/2+ (R*1.4/d)*.35;           // 궤도 방향(+약간 바깥으로)
+      ang+=Math.sin(x*.0035+t*.00025)*.55+Math.cos(y*.0042-t*.0002)*.55;
+      return ang;
+    }
+    function frame(now){
+      if(!running) return;
+      const dt=Math.min(50,now-(last||now)); last=now; t+=dt;
+      mouse.x+=(mouse.tx-mouse.x)*.08; mouse.y+=(mouse.ty-mouse.y)*.08;
+      // 잔상(빛의 꼬리)
+      ctx.globalCompositeOperation='destination-out';   // 투명하게 서서히 지워 배경(격자·빛)이 보이게
+      ctx.fillStyle='rgba(0,0,0,0.085)'; ctx.fillRect(0,0,W,H);
+      ctx.globalCompositeOperation='lighter';
+      const k=dt/16.7;
+      for(let i=0;i<parts.length;i++){
+        const p=parts[i], a=field(p.x,p.y);
+        let vx=Math.cos(a)*p.sp*k, vy=Math.sin(a)*p.sp*.62*k;
+        const mx=p.x-mouse.x, my=p.y-mouse.y, md=mx*mx+my*my;   // 마우스 근처 입자가 살짝 밀려남
+        if(md<22000){const f=(1-md/22000)*2.2*k, m=Math.sqrt(md)+1e-3; vx+=mx/m*f; vy+=my/m*f}
+        const ox=p.x, oy=p.y; p.x+=vx; p.y+=vy; p.life+=k;
+        const fade=Math.sin(Math.min(1,p.life/p.max)*Math.PI);
+        ctx.strokeStyle='rgba('+p.c+','+(A*fade).toFixed(3)+')'; ctx.lineWidth=p.w;
+        ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(p.x,p.y); ctx.stroke();
+        if(p.life>p.max||p.x<-40||p.x>W+40||p.y<-40||p.y>H+40) parts[i]=spawn(false);
+      }
+      // 중심의 태양: 은은하게 숨 쉬는 코어
+      const pulse=1+Math.sin(t*.0012)*.05;
+      const g=ctx.createRadialGradient(cx,cy,0,cx,cy,R*1.25*pulse);
+      g.addColorStop(0,'rgba(255,236,179,0.10)'); g.addColorStop(.45,'rgba(255,194,26,0.05)'); g.addColorStop(1,'rgba(255,138,0,0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,R*1.25*pulse,0,Math.PI*2); ctx.fill();
+      requestAnimationFrame(frame);
+    }
+    function start(){if(running||still) return; running=true; last=0; requestAnimationFrame(frame)}
+    function stop(){running=false}
+    size();
+    if(still){ // 움직임 최소화 설정: 정지 이미지 한 장만
+      ctx.globalCompositeOperation='lighter';
+      for(const p of parts){const a=field(p.x,p.y);ctx.strokeStyle='rgba('+p.c+',0.35)';ctx.lineWidth=p.w;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+Math.cos(a)*14,p.y+Math.sin(a)*9);ctx.stroke()}
+    }
+    requestAnimationFrame(()=>cv.classList.add('on'));
+    new IntersectionObserver(es=>{visible=es[0].isIntersecting; visible&&!document.hidden?start():stop()},{threshold:0}).observe(hero);
+    document.addEventListener('visibilitychange',()=>document.hidden?stop():visible&&start());
+    addEventListener('resize',()=>{clearTimeout(size.t);size.t=setTimeout(size,200)});
+    hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mouse.tx=e.clientX-r.left;mouse.ty=e.clientY-r.top;if(mouse.x<-9000){mouse.x=mouse.tx;mouse.y=mouse.ty}},{passive:true});
+    hero.addEventListener('pointerleave',()=>{mouse.tx=mouse.ty=-9999;mouse.x=mouse.y=-9999});
+    start();
+  })();
+
+  /* ── mobile business tabs ── */
+  (()=>{
+    const tabs=[...document.querySelectorAll('.biz-tabs button')], tiles=[...document.querySelectorAll('.bento > .tile')];
+    if(!tabs.length) return;
+    let cur=0;
+    function show(i,scroll){
+      cur=(i+tiles.length)%tiles.length;
+      tabs.forEach((b,k)=>{b.classList.toggle('on',k===cur);b.setAttribute('aria-selected',k===cur)});
+      tiles.forEach((t,k)=>t.classList.toggle('act',k===cur));
+      tabs[cur].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+      if(scroll){const bar=document.querySelector('.biz-tabs');const y=bar.getBoundingClientRect().top+scrollY-90;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})}
+    }
+    tabs.forEach((b,k)=>b.addEventListener('click',()=>show(k,true)));
+    // 좌우로 밀어서 탭 이동
+    const bento=document.querySelector('.bento'); let sx=0,sy=0;
+    bento.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+    bento.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+      if(matchMedia('(max-width:760px)').matches&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5) show(cur+(dx<0?1:-1),false)},{passive:true});
+    show(0,false);
+  })();
+
+  /* ── comet: 커서(모바일은 화면 오른쪽 위)를 따라오고, 스크롤하면 뒤늦게 쫓아오는 혜성 ── */
+  (()=>{
+    const cv=document.querySelector('.comet'); if(!cv) return;
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){cv.remove();return}
+    const ctx=cv.getContext('2d'), touch=matchMedia('(hover:none)').matches;
+    const STRENGTH=touch?.55:.8;            // 전체 밝기(0~1)
+    let W=0,H=0,DPR=1,raf=0,last=0,alpha=touch?1:0,alphaT=touch?1:0;
+    const cur={x:0,y:0};                    // 목표(화면 좌표)
+    let pos=null, vel={x:0,y:0};            // 혜성 머리(페이지 좌표)
+    const trail=[], sparks=[];
+    function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+    function anchor(){if(touch){cur.x=W*.84;cur.y=H*.2}}
+    size(); anchor();
+    const target=()=>({x:cur.x,y:cur.y+scrollY});
+    function kick(){if(!raf){last=0;raf=requestAnimationFrame(loop)}}
+    function loop(now){
+      const dt=Math.min(40,now-(last||now)); last=now; const k=dt/16.7||1;
+      const t=target();
+      if(!pos){pos={x:t.x,y:t.y}}
+      vel.x+=(t.x-pos.x)*.045*k; vel.y+=(t.y-pos.y)*.045*k;
+      const damp=Math.pow(.8,k); vel.x*=damp; vel.y*=damp;
+      pos.x+=vel.x*k; pos.y+=vel.y*k;
+      const speed=Math.hypot(vel.x,vel.y);
+      alpha+=(alphaT-alpha)*.08*k;
+      trail.unshift({x:pos.x,y:pos.y});
+      const maxLen=Math.min(26,4+speed*2.2); while(trail.length>maxLen) trail.pop();
+      if(speed>3&&Math.random()<Math.min(.9,speed/14)) sparks.push({x:pos.x,y:pos.y,vx:(Math.random()-.5)*.8-vel.x*.08,vy:(Math.random()-.5)*.8-vel.y*.08,life:0,max:30+Math.random()*30,r:.6+Math.random()*1.1});
+      // draw
+      ctx.clearRect(0,0,W,H);
+      const sy=scrollY, A=alpha*STRENGTH;
+      if(A>.01){
+        ctx.lineCap='round';
+        for(let i=0;i<trail.length-1;i++){
+          const a=trail[i],b=trail[i+1],f=1-i/trail.length;
+          ctx.strokeStyle='rgba(255,'+(190+Math.round(40*f))+','+Math.round(60*f)+','+(A*.55*f*f).toFixed(3)+')';
+          ctx.lineWidth=3.2*f+.3; ctx.beginPath(); ctx.moveTo(a.x,a.y-sy); ctx.lineTo(b.x,b.y-sy); ctx.stroke();
+        }
+        for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.01*k;p.life+=k;
+          if(p.life>p.max){sparks.splice(i,1);continue}
+          ctx.fillStyle='rgba(255,214,120,'+(A*.7*(1-p.life/p.max)).toFixed(3)+')';ctx.beginPath();ctx.arc(p.x,p.y-sy,p.r,0,7);ctx.fill()}
+        const hx=pos.x,hy=pos.y-sy,g=ctx.createRadialGradient(hx,hy,0,hx,hy,16);
+        g.addColorStop(0,'rgba(255,248,220,'+(A*.95).toFixed(3)+')');g.addColorStop(.25,'rgba(255,200,60,'+(A*.45).toFixed(3)+')');g.addColorStop(1,'rgba(255,160,20,0)');
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(hx,hy,16,0,7);ctx.fill();
+      } else sparks.length=0;
+      const settled=speed<.03&&Math.hypot(t.x-pos.x,t.y-pos.y)<.5&&!sparks.length&&trail.length<=5&&Math.abs(alphaT-alpha)<.01;
+      if(settled){raf=0;return}            // 멈춰 있으면 그리기 중단(배터리 절약)
+      raf=requestAnimationFrame(loop);
+    }
+    if(!touch){
+      addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;cur.x=e.clientX;cur.y=e.clientY;
+        if(!pos){pos={x:cur.x,y:cur.y+scrollY}} alphaT=1;kick()},{passive:true});
+      document.addEventListener('pointerleave',()=>{alphaT=0;kick()});
+      addEventListener('blur',()=>{alphaT=0;kick()});
+    }
+    addEventListener('scroll',kick,{passive:true});
+    addEventListener('resize',()=>{size();anchor();kick()});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else kick()});
+    if(touch) kick();
+  })();
 
   /* ── cursor glow ── */
   (()=>{const g=document.querySelector('.cursor-glow'); if(!g||matchMedia('(hover:none)').matches) return;
