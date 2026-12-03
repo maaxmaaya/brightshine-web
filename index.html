@@ -133,6 +133,8 @@
   .modal-x:hover{color:var(--fg);background:rgba(255,255,255,.06)}
   .f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .f-row > .f{min-width:0}
+  .f input,.f select,.f textarea{width:100%;min-width:0;box-sizing:border-box}
   .f label{font-size:13px;color:var(--fg-2);font-weight:500}
   .f label i{color:var(--sun);font-style:normal}
   .f input,.f select,.f textarea{font:inherit;font-size:15px;color:var(--fg);background:rgba(255,255,255,.03);border:1px solid var(--line-2);border-radius:12px;padding:11px 14px;outline:none;transition:border-color .15s}
@@ -393,7 +395,7 @@
         <li><a href="#process">Process</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a href="#contact" class="btn btn-sun">AX 상담 <span class="arrow">→</span></a>
+      <a href="#contact" class="btn btn-sun" id="headerCta">AX 상담 <span class="arrow">→</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="메뉴" aria-expanded="false" aria-controls="menu">☰</button>
     </nav>
   </div>
@@ -677,6 +679,15 @@
     setTimeout(()=>form.querySelector('#q-name').focus(),30);
   }
   function closeInquiry(){modal.classList.remove('open');document.body.classList.remove('modal-open');lastFocus&&lastFocus.focus()}
+  // 우측 상단 'AX 상담': 문의 섹션으로 이동한 뒤, 스크롤이 멈추면 상담 신청 팝업을 연다
+  document.getElementById('headerCta').addEventListener('click',()=>{
+    let last=-1,still=0,t0=performance.now();
+    const wait=()=>{const y=Math.round(scrollY);
+      still=(y===last)?still+1:0; last=y;
+      if((still>=6&&performance.now()-t0>250)||performance.now()-t0>2500) openInquiry('AX 컨설팅');
+      else requestAnimationFrame(wait)};
+    requestAnimationFrame(wait);
+  });
   document.querySelectorAll('[data-inquiry]').forEach(b=>b.addEventListener('click',()=>openInquiry(b.dataset.inquiry)));
   modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))closeInquiry()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeInquiry()});
