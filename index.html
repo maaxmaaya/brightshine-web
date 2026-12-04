@@ -234,6 +234,31 @@
 .mk-img img.shot-ko{display:none} html[lang="ko"] .mk-img img.shot-ko{display:block} html[lang="ko"] .mk-img img.shot-en{display:none}
 .mk-img img[src*="webp"]{object-position:top left}
 .mk-link{display:inline-block;margin-top:10px;font-size:14px;font-weight:500;color:var(--blue)}
+.m-art{aspect-ratio:auto;background:none;overflow:visible;border-radius:0;width:100%;max-width:400px;justify-self:end;perspective:900px}
+.m-art::before{content:none}
+.m-card{position:relative;aspect-ratio:1;border-radius:32px;background:#000;overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;cursor:pointer;will-change:transform}
+.m-card::before{content:"";position:absolute;inset:-20%;background:conic-gradient(from 0deg,var(--blue),var(--teal),#9b7bff,var(--blue));filter:blur(60px);opacity:.75;animation:spin 18s linear infinite}
+.m-art.hot .m-card{transition:transform .12s linear,box-shadow .5s;box-shadow:0 30px 70px rgba(47,107,255,.28)}
+.m-art.hot .m-card::before{animation-duration:5s;opacity:.95}
+.m-spot{position:absolute;inset:0;background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.35),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
+.m-art.hot .m-spot{opacity:1}
+.m-art .msun{position:absolute;inset:27%;width:46%;height:46%;color:#fff;overflow:visible;transform:translate(var(--tx,0),var(--ty,0));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.m-art.hot .msun{transition:transform .15s linear}
+.msun-in{transform-origin:12px 12px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.m-art.hot .msun-in{animation:sunspin 9s linear infinite}
+.msun .core{transform-origin:12px 12px;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
+.m-art.hot .msun .core{transform:scale(1.14)}
+.msun .ray{transform-box:view-box}
+.m-art.hot .msun .ray{animation:raypulse 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.m-art.burst .msun .core{animation:coreburst .7s cubic-bezier(.3,1.6,.4,1)}
+.m-art.burst .msun .rays{animation:rayburst .7s cubic-bezier(.2,.8,.2,1)}
+.rays{transform-origin:12px 12px}
+@keyframes sunspin{to{transform:rotate(360deg)}}
+@keyframes raypulse{0%,100%{stroke-width:2;opacity:1}50%{stroke-width:2.6;opacity:.55}}
+@keyframes coreburst{0%{transform:scale(1.14)}35%{transform:scale(.8)}100%{transform:scale(1.14)}}
+@keyframes rayburst{0%{transform:scale(1)}40%{transform:scale(1.35);opacity:.6}100%{transform:scale(1);opacity:1}}
+@media(max-width:880px){.m-art{max-width:300px;justify-self:start}}
+@media(prefers-reduced-motion:reduce){.m-card::before,.m-art.hot .msun-in,.m-art.hot .msun .ray{animation:none}}
 .intro.notr{transition:none}
 .intro.out{pointer-events:none}
 html[lang="ja"] body{font-family:'Outfit','Noto Sans JP','Hiragino Sans','Yu Gothic',system-ui,sans-serif;line-break:strict}
@@ -306,7 +331,7 @@ html[lang="ja"] body{font-family:'Outfit','Noto Sans JP','Hiragino Sans','Yu Got
         <h2 data-i="mission_h"><span>Brighten Work,</span><span>Shine Ideas.</span></h2>
         <p data-i="mission_p"><strong>At Brightshine, we work toward one shared mission: to brighten work and shine ideas.</strong> By turning AI into everyday ways of working, we free people from repetitive tasks so they can focus on what matters, and help good ideas become real, well-protected businesses.</p>
       </div>
-      <div class="m-art rv" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg></div>
+      <div class="m-art rv" aria-hidden="true"><div class="m-card"><i class="m-spot"></i><svg class="msun" viewBox="0 0 24 24" aria-hidden="true"><g class="msun-in"><circle class="core" cx="12" cy="12" r="5" fill="currentColor"/><g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line class="ray" style="--d:0ms" x1="12" y1="1.8" x2="12" y2="4.2" transform="rotate(0 12 12)"/><line class="ray" style="--d:60ms" x1="12" y1="1.8" x2="12" y2="4.2" transform="rotate(45 12 12)"/><line class="ray" style="--d:120ms" x1="12" y1="1.8" x2="12" y2="4.2" transform="rotate(90 12 12)"/><line class="ray" style="--d:180ms" x1="12" y1="1.8" x2="12" y2="4.2" transform="rotate(135 12 12)"/><line class="ray" style="--d:240ms" x1="12" y1="1.8" x2="12" y2="4.2" transform="rotate(180 12 12)"/><line class="ray" style="--d:300ms" x1="12" y1="1.8" x2="12" y2="4.2" transform="rotate(225 12 12)"/><line class="ray" style="--d:360ms" x1="12" y1="1.8" x2="12" y2="4.2" transform="rotate(270 12 12)"/><line class="ray" style="--d:420ms" x1="12" y1="1.8" x2="12" y2="4.2" transform="rotate(315 12 12)"/></g></g></svg></div></div>
     </div></section>
     <section class="blk grey" id="culture"><div class="wrap">
       <h2 class="h2 rv" data-i="sub_culture">Our Culture</h2>
@@ -512,6 +537,22 @@ setLang(pickLang(),false);
     start();
   })();
 
+
+  /* mission sun interaction */
+  (()=>{
+    const art=document.querySelector('.m-art'); if(!art) return; const card=art.querySelector('.m-card');
+    const set=(x,y)=>{const r=card.getBoundingClientRect();const px=(x-r.left)/r.width,py=(y-r.top)/r.height;
+      card.style.setProperty('--x',px*100+'%');card.style.setProperty('--y',py*100+'%');
+      card.style.setProperty('--rx',((.5-py)*14).toFixed(2)+'deg');card.style.setProperty('--ry',((px-.5)*14).toFixed(2)+'deg');
+      art.style.setProperty('--tx',((px-.5)*12).toFixed(1)+'%');art.style.setProperty('--ty',((py-.5)*12).toFixed(1)+'%')};
+    const reset=()=>{art.classList.remove('hot');['--rx','--ry','--x','--y'].forEach(k=>card.style.removeProperty(k));['--tx','--ty'].forEach(k=>art.style.removeProperty(k))};
+    card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){art.classList.add('hot');set(e.clientX,e.clientY)}});
+    card.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')set(e.clientX,e.clientY)});
+    card.addEventListener('pointerleave',reset);
+    card.addEventListener('click',()=>{art.classList.remove('burst');void art.offsetWidth;art.classList.add('burst');
+      if(!art.classList.contains('hot')){art.classList.add('hot');setTimeout(()=>{if(!card.matches(':hover'))art.classList.remove('hot')},1800)}});
+    art.addEventListener('animationend',e=>{if(e.animationName==='rayburst')art.classList.remove('burst')});
+  })();
   /* ── intro typewriter → hero ── */
   (()=>{
     const el=document.getElementById('twIntro'); if(!el) return;
